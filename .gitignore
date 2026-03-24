@@ -1,0 +1,31 @@
+# PlatformIO
+.pio/
+.vscode/
+lib/
+
+# Private credentials — use config.h.template as starting point
+src/config.h
+
+# KiCad
+hardware/kicad/*-backups/
+hardware/kicad/*.kicad_prl
+hardware/kicad/fp-info-cache
+hardware/kicad/*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+*.swp
+*.swo
+*~
+.idea/
+
+# Build artifacts
+*.o
+*.elf
+*.bin
+*.hex
+*.map
