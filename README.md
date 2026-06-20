@@ -58,7 +58,7 @@ The system communicates wirelessly with an engine ECU simulator (ESP32 WROOM + D
 │  ENGINE ECU SIMULATOR           │
 │  (ESP32 WROOM)                  │
 │                                 │
-│  IRLZ44N MOSFET → DC Motor     │
+│  2N2222A BJT → DC Motor     │
 │  Heartbeat watchdog (15s)       │
 │  Auto-lock on signal loss       │
 └─────────────────────────────────┘
@@ -109,13 +109,13 @@ The system communicates wirelessly with an engine ECU simulator (ESP32 WROOM + D
 | ESP32 WROOM DevKit | 4MB flash | 1 |
 | TFT Display | 2.8" ST7789 240x320 with XPT2046 touch (TPM408-2.8) | 1 |
 | MQ-3 Alcohol Sensor | Analog output, 5V heater | 1 |
-| IRLZ44N | Logic-level N-channel MOSFET | 1 |
+| 2N2222A | BJT NPN Transistor | 1 |
 | DC Motor | 5V, simulates engine | 1 |
 | 1N4007 | Flyback diode | 1 |
-| 10kΩ Resistor | MOSFET gate pull-down | 1 |
+| 10kΩ Resistor | pull-down | 1 |
 | Active Buzzer | 3.3V | 1 |
 | Breadboard + jumper wires | | — |
-| 5V Power Supply | For motor (external, shared GND with ESP32) | 1 |
+| 9V Power Supply | For motor (external, shared GND with ESP32) | 1 |
 
 ### Pin mapping (ESP32-S3)
 
@@ -137,14 +137,14 @@ The system communicates wirelessly with an engine ECU simulator (ESP32 WROOM + D
 ### Motor circuit (ESP32 WROOM)
 
 ```
-ESP32 GPIO 25 ──────────────── IRLZ44N Gate (pin 1)
+ESP32 GPIO 25 ──────────────── 2N2222A Gate (pin 1)
                           │
                         10kΩ
                           │
-                         GND ── IRLZ44N Source (pin 3)
+                         GND ── 2N2222A Source (pin 3)
 
-External 5V ──── Motor (+)
-                  Motor (-) ── IRLZ44N Drain (pin 2)
+External 9V ──── Motor (+)
+                  Motor (-) ── 2N2222A Drain (pin 2)
                      │
                1N4007 diode (stripe toward 5V)
                      │
@@ -339,8 +339,8 @@ Building this project involved solving several non-obvious embedded systems chal
 **Daniel Marchis**
 - 2nd year Electronics Engineering student, ETTI UTCN
 - Instructor at Robotelier (UTCN student robotics club)
-- [LinkedIn](https://www.linkedin.com/in/YOUR_LINKEDIN/)
-- [GitHub](https://github.com/YOUR_USERNAME/)
+- [LinkedIn](https://www.linkedin.com/in/danielmarchis/)
+- [GitHub](https://github.com/danielmarchis/)
 
 ## License
 
